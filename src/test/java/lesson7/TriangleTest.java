@@ -2,8 +2,8 @@ package lesson7;
 
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import org.testng.asserts.SoftAssert;
 
-import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertThrows;
 
 public class TriangleTest {
@@ -17,45 +17,38 @@ public class TriangleTest {
 
     @Test
     public void testTriangleArea() {
-        double expectedResult = 7.5;
-        double actualResult = triangle.calculateArea(5, 3);
+        SoftAssert softAssert = new SoftAssert();
 
-        assertEquals(actualResult, expectedResult);
+        softAssert.assertEquals(triangle.calculateArea(5, 3), 7.5);
+        softAssert.assertEquals(triangle.calculateArea(6, 4), 12.0);
+        softAssert.assertEquals(triangle.calculateArea(1, 1), 0.5);
+        softAssert.assertEquals(triangle.calculateArea(2.5, 4), 5.0);
+        softAssert.assertEquals(triangle.calculateArea(4, 2.5), 5.0);
+
+        softAssert.assertAll();
     }
 
     @Test
-    public void testTriangleAreaWithZeroBase() {
+    public void testTriangleAreaWithZeroValues() {
         assertThrows(IllegalArgumentException.class,
                 () -> triangle.calculateArea(0, 4));
-    }
 
-    @Test
-    public void testTriangleAreaWithNegativeBase() {
-        assertThrows(IllegalArgumentException.class,
-                () -> triangle.calculateArea(-6, 4));
-    }
-
-    @Test
-    public void testTriangleAreaWithZeroHeight() {
         assertThrows(IllegalArgumentException.class,
                 () -> triangle.calculateArea(6, 0));
-    }
 
-    @Test
-    public void testTriangleAreaWithNegativeHeight() {
-        assertThrows(IllegalArgumentException.class,
-                () -> triangle.calculateArea(6, -4));
-    }
-
-    @Test
-    public void testTriangleAreaWithNegativeBaseAndHeight() {
-        assertThrows(IllegalArgumentException.class,
-                () -> triangle.calculateArea(-6, -4));
-    }
-
-    @Test
-    public void testTriangleAreaWithZeroBaseAndHeight() {
         assertThrows(IllegalArgumentException.class,
                 () -> triangle.calculateArea(0, 0));
+    }
+
+    @Test
+    public void testTriangleAreaWithNegativeValues() {
+        assertThrows(IllegalArgumentException.class,
+                () -> triangle.calculateArea(-6, 4));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> triangle.calculateArea(6, -4));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> triangle.calculateArea(-6, -4));
     }
 }
