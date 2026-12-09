@@ -3,8 +3,7 @@ package lesson7;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class FactorialTest {
 
@@ -16,39 +15,35 @@ public class FactorialTest {
     }
 
     @Test
-    public void testFactorialOfFive() {
-        long expectedResult = 120;
-        long actualResult = factorial.calculate(5);
-
-        assertEquals(expectedResult, actualResult);
+    public void testFactorialOfPositiveNumbers() {
+        assertAll(
+                () -> assertEquals(1L, factorial.calculate(1)),
+                () -> assertEquals(2L, factorial.calculate(2)),
+                () -> assertEquals(120L, factorial.calculate(5)),
+                () -> assertEquals(3628800L, factorial.calculate(10))
+        );
     }
 
     @Test
-    public void testFactorialOfZero() {
-        long expectedResult = 1;
-        long actualResult = factorial.calculate(0);
-
-        assertEquals(expectedResult, actualResult);
+    public void testFactorialOfBoundaryValues() {
+        assertAll(
+                () -> assertEquals(1L, factorial.calculate(0)),
+                () -> assertEquals(2432902008176640000L, factorial.calculate(20))
+        );
     }
 
     @Test
-    public void testFactorialOfNegativeNumber() {
-        assertThrows(IllegalArgumentException.class,
-                () -> factorial.calculate(-1));
-    }
-
-    @Test
-    public void testFactorialOfTwenty() {
-        long expectedResult = 2432902008176640000L;
-        long actualResult = factorial.calculate(20);
-
-        assertEquals(expectedResult, actualResult);
-    }
-
-    @Test
-    public void testFactorialOfNumberAboveTwenty() {
-        assertThrows(IllegalArgumentException.class,
-                () -> factorial.calculate(21));
+    public void testFactorialOfInvalidNumbers() {
+        assertAll(
+                () -> assertThrows(IllegalArgumentException.class,
+                        () -> factorial.calculate(-1)),
+                () -> assertThrows(IllegalArgumentException.class,
+                        () -> factorial.calculate(-5)),
+                () -> assertThrows(IllegalArgumentException.class,
+                        () -> factorial.calculate(21)),
+                () -> assertThrows(IllegalArgumentException.class,
+                        () -> factorial.calculate(25))
+        );
     }
 }
 

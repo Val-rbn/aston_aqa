@@ -3,8 +3,7 @@ package lesson7;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class CalculatorTest {
 
@@ -17,39 +16,71 @@ public class CalculatorTest {
 
     @Test
     public void testAddition() {
-        int expectedResult = 8;
-        int actualResult = calculator.add(5, 3);
-
-        assertEquals(expectedResult, actualResult);
+        assertAll(
+                () -> assertEquals(8, calculator.add(5, 3)),
+                () -> assertEquals(-8, calculator.add(-5, -3)),
+                () -> assertEquals(2, calculator.add(5, -3)),
+                () -> assertEquals(-2, calculator.add(-5, 3)),
+                () -> assertEquals(5, calculator.add(5, 0)),
+                () -> assertEquals(5, calculator.add(0, 5)),
+                () -> assertEquals(0, calculator.add(0, 0)),
+                () -> assertEquals(0, calculator.add(-5, 5))
+        );
     }
 
     @Test
     public void testSubtraction() {
-        int expectedResult = 7;
-        int actualResult = calculator.subtract(10, 3);
-
-        assertEquals(expectedResult, actualResult);
+        assertAll(
+                () -> assertEquals(7, calculator.subtract(10, 3)),
+                () -> assertEquals(-7, calculator.subtract(-10, -3)),
+                () -> assertEquals(13, calculator.subtract(10, -3)),
+                () -> assertEquals(-13, calculator.subtract(-10, 3)),
+                () -> assertEquals(5, calculator.subtract(5, 0)),
+                () -> assertEquals(-5, calculator.subtract(0, 5)),
+                () -> assertEquals(0, calculator.subtract(0, 0)),
+                () -> assertEquals(0, calculator.subtract(5, 5)),
+                () -> assertEquals(-7, calculator.subtract(3, 10))
+        );
     }
 
     @Test
     public void testMultiplication() {
-        int expectedResult = 15;
-        int actualResult = calculator.multiply(5, 3);
-
-        assertEquals(expectedResult, actualResult);
+        assertAll(
+                () -> assertEquals(15, calculator.multiply(5, 3)),
+                () -> assertEquals(15, calculator.multiply(-5, -3)),
+                () -> assertEquals(-15, calculator.multiply(5, -3)),
+                () -> assertEquals(-15, calculator.multiply(-5, 3)),
+                () -> assertEquals(0, calculator.multiply(5, 0)),
+                () -> assertEquals(0, calculator.multiply(0, 5)),
+                () -> assertEquals(0, calculator.multiply(0, 0)),
+                () -> assertEquals(5, calculator.multiply(5, 1))
+        );
     }
 
     @Test
     public void testDivision() {
-        double expectedResult = 2.5;
-        double actualResult = calculator.divide(5, 2);
-
-        assertEquals(expectedResult, actualResult);
+        assertAll(
+                () -> assertEquals(5.0, calculator.divide(10, 2)),
+                () -> assertEquals(2.5, calculator.divide(5, 2)),
+                () -> assertEquals(5.0, calculator.divide(-10, -2)),
+                () -> assertEquals(-5.0, calculator.divide(10, -2)),
+                () -> assertEquals(-5.0, calculator.divide(-10, 2)),
+                () -> assertEquals(0.0, calculator.divide(0, 5)),
+                () -> assertEquals(5.0, calculator.divide(5, 1)),
+                () -> assertEquals(1.0, calculator.divide(5, 5)),
+                () -> assertEquals(0.5, calculator.divide(2, 4))
+        );
     }
 
     @Test
     public void testDivisionByZero() {
-        assertThrows(ArithmeticException.class,
-                () -> calculator.divide(5, 0));
+        assertAll(
+                () -> assertThrows(ArithmeticException.class,
+                        () -> calculator.divide(5, 0)),
+                () -> assertThrows(ArithmeticException.class,
+                        () -> calculator.divide(-5, 0)),
+                () -> assertThrows(ArithmeticException.class,
+                        () -> calculator.divide(0, 0))
+        );
     }
 }
