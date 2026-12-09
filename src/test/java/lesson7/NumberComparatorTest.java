@@ -2,8 +2,7 @@ package lesson7;
 
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
-
-import static org.testng.Assert.assertEquals;
+import org.testng.asserts.SoftAssert;
 
 public class NumberComparatorTest {
 
@@ -16,25 +15,41 @@ public class NumberComparatorTest {
 
     @Test
     public void testFirstNumberIsGreater() {
+        SoftAssert softAssert = new SoftAssert();
         int expectedResult = 1;
-        int actualResult = numberComparator.compare(10, 5);
 
-        assertEquals(actualResult, expectedResult);
+        softAssert.assertEquals(numberComparator.compare(10, 5), expectedResult);
+        softAssert.assertEquals(numberComparator.compare(-5, -10), expectedResult);
+        softAssert.assertEquals(numberComparator.compare(5, -5), expectedResult);
+        softAssert.assertEquals(numberComparator.compare(5, 0), expectedResult);
+        softAssert.assertEquals(numberComparator.compare(0, -5), expectedResult);
+
+        softAssert.assertAll();
     }
 
     @Test
     public void testFirstNumberIsLess() {
+        SoftAssert softAssert = new SoftAssert();
         int expectedResult = -1;
-        int actualResult = numberComparator.compare(5, 10);
 
-        assertEquals(actualResult, expectedResult);
+        softAssert.assertEquals(numberComparator.compare(5, 10), expectedResult);
+        softAssert.assertEquals(numberComparator.compare(-10, -5), expectedResult);
+        softAssert.assertEquals(numberComparator.compare(-5, 5), expectedResult);
+        softAssert.assertEquals(numberComparator.compare(0, 5), expectedResult);
+        softAssert.assertEquals(numberComparator.compare(-5, 0), expectedResult);
+
+        softAssert.assertAll();
     }
 
     @Test
     public void testNumbersAreEqual() {
+        SoftAssert softAssert = new SoftAssert();
         int expectedResult = 0;
-        int actualResult = numberComparator.compare(5, 5);
 
-        assertEquals(actualResult, expectedResult);
+        softAssert.assertEquals(numberComparator.compare(5, 5), expectedResult);
+        softAssert.assertEquals(numberComparator.compare(-5, -5), expectedResult);
+        softAssert.assertEquals(numberComparator.compare(0, 0), expectedResult);
+
+        softAssert.assertAll();
     }
 }

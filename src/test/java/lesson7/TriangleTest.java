@@ -52,4 +52,10 @@ public class TriangleTest {
         assertThrows(IllegalArgumentException.class,
                 () -> triangle.calculateArea(-6, -4));
     }
+
+    @Test
+    public void testTriangleAreaWithZeroBaseAndHeight() {
+        assertThrows(IllegalArgumentException.class,
+                () -> triangle.calculateArea(0, 0));
+    }
 }

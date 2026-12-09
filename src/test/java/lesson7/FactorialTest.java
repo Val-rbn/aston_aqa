@@ -2,6 +2,7 @@ package lesson7;
 
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import org.testng.asserts.SoftAssert;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertThrows;
@@ -16,38 +17,39 @@ public class FactorialTest {
     }
 
     @Test
-    public void testFactorialOfFive() {
-        long expectedResult = 120;
-        long actualResult = factorial.calculate(5);
+    public void testFactorialOfPositiveNumbers() {
+        SoftAssert softAssert = new SoftAssert();
 
-        assertEquals(actualResult, expectedResult);
+        softAssert.assertEquals(factorial.calculate(1), 1L);
+        softAssert.assertEquals(factorial.calculate(2), 2L);
+        softAssert.assertEquals(factorial.calculate(5), 120L);
+        softAssert.assertEquals(factorial.calculate(10), 3628800L);
+
+        softAssert.assertAll();
     }
 
     @Test
-    public void testFactorialOfZero() {
-        long expectedResult = 1;
-        long actualResult = factorial.calculate(0);
+    public void testFactorialOfBoundaryValues() {
+        SoftAssert softAssert = new SoftAssert();
 
-        assertEquals(actualResult, expectedResult);
+        softAssert.assertEquals(factorial.calculate(0), 1L);
+        softAssert.assertEquals(factorial.calculate(20), 2432902008176640000L);
+
+        softAssert.assertAll();
     }
 
     @Test
-    public void testFactorialOfTwenty() {
-        long expectedResult = 2432902008176640000L;
-        long actualResult = factorial.calculate(20);
-
-        assertEquals(actualResult, expectedResult);
-    }
-
-    @Test
-    public void testFactorialOfNegativeNumber() {
+    public void testFactorialOfInvalidNumbers() {
         assertThrows(IllegalArgumentException.class,
                 () -> factorial.calculate(-1));
-    }
 
-    @Test
-    public void testFactorialOfNumberAboveTwenty() {
+        assertThrows(IllegalArgumentException.class,
+                () -> factorial.calculate(-5));
+
         assertThrows(IllegalArgumentException.class,
                 () -> factorial.calculate(21));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> factorial.calculate(25));
     }
 }
