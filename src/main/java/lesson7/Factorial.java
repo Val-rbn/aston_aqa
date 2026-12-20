@@ -1,7 +1,6 @@
 package lesson7;
 
 public class Factorial {
-
     public long calculate(int number) {
         if (number < 0 || number >20) {
             throw new IllegalArgumentException(

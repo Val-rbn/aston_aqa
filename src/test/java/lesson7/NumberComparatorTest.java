@@ -7,7 +7,6 @@ import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class NumberComparatorTest {
-
     private NumberComparator numberComparator;
 
     @BeforeEach
