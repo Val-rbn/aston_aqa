@@ -1,4 +1,4 @@
-package lesson9.pages;
+package lesson10.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.TimeoutException;

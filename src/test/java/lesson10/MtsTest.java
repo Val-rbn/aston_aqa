@@ -1,6 +1,6 @@
-package lesson9;
+package lesson10;
 
-import lesson9.pages.MtsHomePage;
+import lesson10.pages.MtsHomePage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

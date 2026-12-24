@@ -1,4 +1,4 @@
-package lesson9;
+package lesson10;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.junit.jupiter.api.AfterEach;
